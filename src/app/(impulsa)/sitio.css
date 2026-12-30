@@ -1205,3 +1205,14 @@ html:has(.sitio) {
     backdrop-filter: none;
   }
 }
+
+/* Tablet: las dos capturas de celular van juntas y las anchas ocupan toda la fila */
+@media (min-width: 600px) and (max-width: 860px) {
+  .feature--tall {
+    grid-column: span 6;
+    order: 1;
+  }
+  .feature--tall .feature__frame {
+    height: 72vw;
+  }
+}

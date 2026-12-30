@@ -120,7 +120,7 @@ export const SPECIALISTS = [
     role: "Escaneo y rehabilitación",
     bio: "Se encarga del registro digital y de reconstruir piezas gastadas o rotas conservando todo el diente posible.",
     image: `${IMG}equipo-rehabilitacion.webp`,
-    alt: "Profesional con lentes, mascarilla y uniforme azul durante una atención",
+    alt: "Manos con guantes azules trabajan con un instrumento dental",
   },
   {
     name: "Camila Paredes",

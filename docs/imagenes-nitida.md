@@ -12,7 +12,7 @@ Fotografías de Unsplash con [licencia Unsplash](https://unsplash.com/license) (
 | `caso-color.webp` | Ozkan Guner | https://unsplash.com/photos/5qY2etAevB8 | Recorte y azul llevado hacia el ultramar. |
 | `servicios.webp` | Freddy Bwira Mishiki | https://unsplash.com/photos/62GTOD-oY0w | Fondo celeste sustituido por ultramar; corregido un tinte verdoso. |
 | `equipo-ortodoncia.webp` | Katarzyna Zygnerska | https://unsplash.com/photos/hD14Ge9DX_Q | Azules llevados a ultramar; borrada la marca impresa en el alineador. |
-| `equipo-rehabilitacion.webp` | Miguel Joya | https://unsplash.com/photos/ohYWfh1IR5U | Recorte, color, y atenuado un reflejo blanco en el pelo. |
+| `equipo-rehabilitacion.webp` | Miguel Joya | https://unsplash.com/photos/ohYWfh1IR5U | Recorte a las manos (no se ve la cara) y color. |
 | `equipo-encias.webp` | Katarzyna Zygnerska | https://unsplash.com/photos/98eodnv1abo | Recorte y color enfriado. |
 | `sala.webp` | Kari Bjorn Photography | https://unsplash.com/photos/Fdku_oMrDvk | Recorte y color enfriado. |
 | `escaner.webp` | Quang Tri NGUYEN | https://unsplash.com/photos/LMuRU240h28 | Recorte que deja fuera la marca del equipo. |

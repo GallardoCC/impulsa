@@ -39,16 +39,16 @@ export const projects: Project[] = [
     note: MARKET_NOTE,
   },
   {
-    slug: "reservas-barberia",
-    title: "Reservas para barbería",
+    slug: "olimpo-club",
+    title: "Olimpo Club",
     category: "Web y aplicaciones",
-    summary: "Aplicación de reservas, fidelidad y mensajes para un negocio con dos locales.",
+    summary: "Aplicación de reservas, club de fidelidad y mensajes para OLIMPO 20 Barbershop.",
     goal: "Que el cliente reserve solo, que cada barbero vea su agenda y que el dueño sepa qué pasa en sus locales.",
-    features: ["Reserva en pocos pasos con horas realmente libres", "Vistas separadas para cliente, barbero y dueño", "Lista de espera y confirmación de cita", "Asistente para la web y WhatsApp"],
+    features: ["Reserva en pocos pasos con horas realmente libres", "Vistas separadas para cliente, barbero y dueño", "Lista de espera, confirmación de cita y club de cuatro rangos", "Asistente para la web y WhatsApp"],
     stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Gemini"],
     status: "En preparación para un piloto",
-    shots: [phone("reservas-horarios", "Pantalla para elegir la hora de la reserva", 1250)],
-    note: "La captura usa datos de demostración. La marca del negocio se omite hasta contar con su permiso.",
+    shots: [phone("olimpo-inicio", "Portada de Olimpo Club en el celular"), phone("olimpo-hora", "Pantalla para elegir la hora de la reserva"), phone("olimpo-club", "Club de fidelidad con cuatro rangos")],
+    note: "Las capturas usan datos de demostración.",
   },
   {
     slug: "sentinel",
@@ -216,7 +216,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = ["terminal-jxn", "reservas-barberia", "uxur", "quant-os"];
+export const featured = ["terminal-jxn", "olimpo-club", "uxur", "quant-os"];
 
 export const concepts = [
   {

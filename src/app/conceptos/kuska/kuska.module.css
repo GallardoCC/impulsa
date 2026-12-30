@@ -1436,3 +1436,16 @@
     min-height: 820px;
   }
 }
+
+.trail[data-camina] [data-paso] {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.2s, transform 0.28s cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+
+.trail[data-camina] [data-paso][data-visto] {
+  opacity: 1;
+  transform: none;
+}

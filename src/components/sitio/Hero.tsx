@@ -18,41 +18,44 @@ export function Hero() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const ctx = canvas.current!.getContext("2d")!;
-        const imgs: (HTMLImageElement | undefined)[] = [];
+        // En celulares, la mitad de fotogramas y más pequeños: menos datos y menos memoria.
+        const small = window.matchMedia("(max-width: 860px)").matches;
+        const step = small ? 2 : 1;
+        const [w, h] = small ? [640, 512] : [960, 768];
+        canvas.current!.width = w;
+        canvas.current!.height = h;
+        const frames: (ImageBitmap | undefined)[] = [];
         const state = { frame: 0 };
         let drawn = -1;
         let alive = true;
 
         const draw = () => {
           let i = Math.round(state.frame);
-          while (i > 0 && !imgs[i]) i--;
-          if (i === drawn || !imgs[i]) return;
-          ctx.drawImage(imgs[i]!, 0, 0, 960, 768);
+          while (i > 0 && !frames[i]) i--;
+          if (i === drawn || !frames[i]) return;
+          ctx.drawImage(frames[i]!, 0, 0, w, h);
           drawn = i;
-          canvas.current!.dataset.ready = "true";
         };
 
-        // Primero uno de cada cuatro fotogramas y luego el resto, para que el giro responda pronto.
-        const order = [0, 1, 2, 3].flatMap((o) =>
-          Array.from({ length: FRAMES }, (_, i) => i).filter((i) => i % 4 === o),
-        );
+        // Primero unos pocos fotogramas repartidos y luego el resto, para que el giro responda pronto.
+        const all = Array.from({ length: FRAMES }, (_, i) => i).filter((i) => i % step === 0);
+        const order = [0, 1, 2, 3].flatMap((o) => all.filter((_, n) => n % 4 === o));
         const loadNext = async () => {
           const i = order.shift();
           if (i === undefined || !alive) return;
-          const img = new Image();
-          img.src = src(i);
           try {
-            await img.decode();
-            imgs[i] = img;
-            drawn = -1;
-            draw();
+            const blob = await (await fetch(src(i))).blob();
+            const bitmap = await createImageBitmap(blob, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" });
+            if (!alive) return bitmap.close();
+            frames[i] = bitmap;
+            if (i <= Math.round(state.frame) && i > drawn) draw();
           } catch {
             /* Un fotograma perdido se sustituye por el anterior. */
           }
           loadNext();
         };
         const start = () => {
-          for (let n = 0; n < 4; n++) loadNext();
+          for (let n = 0; n < 3; n++) loadNext();
         };
         if (document.readyState === "complete") start();
         else window.addEventListener("load", start, { once: true });
@@ -69,6 +72,7 @@ export function Hero() {
 
         return () => {
           alive = false;
+          frames.forEach((f) => f?.close());
           window.removeEventListener("load", start);
         };
       });

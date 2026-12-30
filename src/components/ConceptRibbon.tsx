@@ -5,7 +5,7 @@ export function ConceptRibbon({ background, color }: { background: string; color
   return (
     <div className="concept-ribbon" style={{ background, color }}>
       <span>Concepto demostrativo de diseño web. La clínica, el equipo y los testimonios son ficticios.</span>
-      <Link href="/#conceptos">Volver a IMPULSA AI</Link>
+      <Link prefetch={false} href="/#conceptos">Volver a IMPULSA AI</Link>
     </div>
   );
 }

@@ -10,7 +10,9 @@ npm run dev
 npm run build
 ```
 
-`npm run build` deja el sitio listo en `out`. Está preparado para la ruta `/impulsa`.
+`npm run build` deja el sitio listo en `out`. Está preparado para la ruta `/impulsa` (GitHub Pages).
+
+La dirección oficial es https://impulsa-ai.pages.dev. Para actualizarla, construir con `NEXT_PUBLIC_BASE_PATH` vacío y subir `out` al proyecto `impulsa-ai` de Cloudflare Pages. La copia de GitHub Pages se publica sola al subir a `main`.
 
 ## Dónde está cada cosa
 

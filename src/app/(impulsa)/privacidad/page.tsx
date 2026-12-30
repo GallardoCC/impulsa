@@ -13,7 +13,7 @@ export default function Privacy() {
         <h2>Cuando usted nos escribe</h2>
         <p>Si envía el mensaje, recibimos su número de teléfono, su nombre y lo que haya escrito. Lo usamos solo para responderle y preparar una propuesta. WhatsApp trata esos datos según sus propias políticas.</p>
         <h2>Alojamiento</h2>
-        <p>El sitio está alojado en GitHub Pages, que puede registrar datos técnicos de la visita, como la dirección IP, por seguridad.</p>
+        <p>El sitio está alojado en Cloudflare Pages, con una copia en GitHub Pages. Estos servicios pueden registrar datos técnicos de la visita, como la dirección IP, por seguridad.</p>
         <h2>Sus derechos</h2>
         <p>
           Puede pedir acceso, corrección o eliminación de sus datos escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>. Por favor, no nos envíe datos de pacientes ni información sensible.

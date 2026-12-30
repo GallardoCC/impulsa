@@ -1,8 +1,9 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gallardocc.github.io/impulsa/"),
+  metadataBase: new URL(`${SITE_URL}/`),
   title: "IMPULSA AI",
 };
 

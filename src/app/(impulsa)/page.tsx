@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { About } from "@/components/sitio/About";
 import { Concepts } from "@/components/sitio/Concepts";
@@ -14,15 +15,15 @@ const description = "Equipo de desarrollo en Lima. Páginas web, sistemas, bots,
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://gallardocc.github.io/impulsa/" },
+  alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
     title,
     description,
-    url: "https://gallardocc.github.io/impulsa/",
+    url: `${SITE_URL}/`,
     siteName: site.name,
     locale: "es_PE",
     type: "website",
-    images: [{ url: "https://gallardocc.github.io/impulsa/img/compartir.jpg", width: 1200, height: 630, alt: "IMPULSA AI" }],
+    images: [{ url: `${SITE_URL}/img/compartir.jpg`, width: 1200, height: 630, alt: "IMPULSA AI" }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -31,8 +32,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
-  url: "https://gallardocc.github.io/impulsa/",
-  logo: "https://gallardocc.github.io/impulsa/marca/isotipo.svg",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/marca/isotipo.svg`,
   description,
   areaServed: "PE",
   contactPoint: { "@type": "ContactPoint", telephone: site.phone, email: site.email, contactType: "sales", availableLanguage: "es" },

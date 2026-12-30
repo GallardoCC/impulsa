@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   return p
-    ? { title: `${p.title} | IMPULSA AI`, description: p.summary, alternates: { canonical: `https://gallardocc.github.io/impulsa/proyectos/${slug}/` } }
+    ? { title: `${p.title} | IMPULSA AI`, description: p.summary, alternates: { canonical: `${SITE_URL}/proyectos/${slug}/` } }
     : {};
 }
 

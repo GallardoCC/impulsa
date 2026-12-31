@@ -36,7 +36,8 @@ const jsonLd = {
   logo: `${SITE_URL}/marca/isotipo.svg`,
   description,
   areaServed: "PE",
-  contactPoint: { "@type": "ContactPoint", telephone: site.phone, email: site.email, contactType: "sales", availableLanguage: "es" },
+  sameAs: [site.instagram.url],
+  contactPoint: { "@type": "ContactPoint", email: site.email, contactType: "sales", availableLanguage: "es" },
 };
 
 export default function Home() {

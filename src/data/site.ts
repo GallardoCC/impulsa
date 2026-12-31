@@ -1,9 +1,8 @@
 export const site = {
   name: "IMPULSA AI",
   tagline: "Impulsamos a las pymes del Perú a no perder ni un cliente.",
-  phone: "+51 980 675 126",
-  whatsapp: "51980675126",
   email: "juancarlosgc2406@gmail.com",
+  instagram: { user: "@impulsaai.pe", url: "https://www.instagram.com/impulsaai.pe/" },
   city: "Lima, Perú",
 };
 

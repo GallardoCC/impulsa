@@ -32,9 +32,10 @@ export function Contact() {
       chosen && `Me interesa: ${chosen}.`,
       text("mensaje"),
     ].filter(Boolean);
-    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
-    setLink(url);
-    window.open(url, "_blank", "noopener,noreferrer");
+    const subject = encodeURIComponent(`Consulta de ${text("negocio") || text("nombre")}`);
+    const body = encodeURIComponent(lines.join("\r\n"));
+    setLink(`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=${subject}&body=${body}`);
+    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -45,8 +46,8 @@ export function Contact() {
           <p>Le respondemos con preguntas concretas y, si podemos ayudarle, con una propuesta por escrito.</p>
           <ul className="contact__data">
             <li>
-              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
-                WhatsApp {site.phone}
+              <a href={site.instagram} target="_blank" rel="noreferrer">
+                Instagram @impulsaai.pe
               </a>
             </li>
             <li>
@@ -88,15 +89,15 @@ export function Contact() {
             )}
           </div>
           <button type="submit" className="btn btn--metal">
-            Continuar en WhatsApp
+            Continuar por correo
           </button>
           <p className="form__note">
-            Se abrirá WhatsApp con su mensaje listo para que usted lo envíe. Esta página no guarda sus datos. No incluya información de pacientes. <Link href="/privacidad/">Privacidad</Link>
+            Se abrirá su correo con el mensaje listo para que usted lo envíe. Esta página no guarda sus datos. No incluya información de pacientes. <Link href="/privacidad/">Privacidad</Link>
           </p>
           <p className="form__status" role="status">
             {link && (
               <>
-                Mensaje preparado. Si WhatsApp no se abrió, <a href={link} target="_blank" rel="noreferrer">ábralo aquí</a>.
+                Mensaje preparado. Si su correo no se abrió, <a href={link} target="_blank" rel="noreferrer">envíelo desde Gmail</a>.
               </>
             )}
           </p>

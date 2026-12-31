@@ -19,8 +19,8 @@ export function Footer() {
           <Link href="/privacidad/">Privacidad</Link>
         </nav>
         <div className="footer__contact">
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
-            {site.phone}
+          <a href={site.instagram} target="_blank" rel="noreferrer">
+            Instagram @impulsaai.pe
           </a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>{site.city}</span>
